@@ -16,7 +16,7 @@ Skills are grouped in bucket folders, following [mattpocock/skills](https://gith
 
 | Skill | Purpose |
 | --- | --- |
-| [adversarial-review](skills/engineering/adversarial-review/) | Fresh subagents try to break a change: trace each changed value through unchanged producers and consumers, sweep a defect-class checklist, prove findings by running code, and re-review every push. |
+| [adversarial-review](skills/engineering/adversarial-review/) | Fresh reviewers trace outcomes backward and values forward, test interacting conditions, and compare blind findings with independent feedback at the reviewed commit. |
 | [change-walkthrough](skills/engineering/change-walkthrough/) | Explain a PR, branch, or diff as a plain story with the changed code quoted beside each idea. `scripts/check_quotes.py` checks every quote against the head commit and the diff. |
 | [check-overengineering](skills/engineering/check-overengineering/) | Keep a change to the smallest complete diff, or flag overbuilt parts of a plan or diff. |
 | [codemap](skills/engineering/codemap/) | Map how some code works for one question: numbered traces of file:line nodes with verbatim code lines, a Mermaid map, and trace guides. `scripts/check_codemap.py` checks every snippet against the source. |
