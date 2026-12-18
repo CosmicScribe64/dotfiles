@@ -22,7 +22,7 @@ The repo is a raw source: read it, never edit it. Each repo gets one folder in t
 
 Pages follow topics (subsystems, flows, concepts), not directories. Each page's `sources` maps it to files, so a changed file leads straight to the pages to update.
 
-If the wiki doesn't exist yet, set it up with the `llm-wiki` skill first. When adding a repo, link `code/<repo-name>/index.md` from the wiki's `index.md` and add this rule to its schema: "Pages under `code/` are maintained with the deepwiki skill."
+If the wiki or project does not exist yet, use `llm-wiki` first. Link the generated `code/<repo-name>/index.md` from `projects/<repo-name>/index.md`, not from the root dashboard. Use the same registered slug for both.
 
 The wiki's schema wins over PAGE.md: follow its front matter, required sections, log format and link rules. If it forbids links out of the wiki, write citations as backticked repo-root paths (`` `src/engine/loop.py:40-88` ``, or `` `./README.md:1-10` `` for a file at the root) instead of links; `check` validates both forms.
 
