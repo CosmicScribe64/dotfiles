@@ -8,6 +8,17 @@ Copy [.bashrc](.bashrc), [.vimrc](.vimrc), and [.cows/](.cows/) into `$HOME`.
 
 For skills, point an agent at this repo and ask it to install or update them. The [setup-personal-skills](skills/productivity/setup-personal-skills/) skill installs globally for the running agent. It copies these skills into the agent's user-level skills directory, and installs [mattpocock/skills](https://github.com/mattpocock/skills) and [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) with their own install steps. Run `/setup-matt-pocock-skills` once in each repo where you use his engineering skills.
 
+## Personal wiki
+
+Use one private `~/wiki` outside all checkouts. The [llm-wiki skill](skills/productivity/llm-wiki/) sets it up. Only the [instruction template](instructions/wiki.instructions.md) belongs in dotfiles, not the vault, project inventory or backups.
+
+For each client in use, copy the template to the user location below. If a file exists, merge just the "Personal wiki" section, preserving existing instructions and front matter. Keep `applyTo: "**"` for VS Code. Restart the chat after installation.
+
+- Copilot CLI: `~/.copilot/copilot-instructions.md`
+- VS Code on Linux: `~/.config/Code/User/prompts/wiki.instructions.md` (use `Code - Insiders` for Insiders)
+- Claude Code: `~/.claude/CLAUDE.md`
+- Codex: `~/.codex/AGENTS.md` (check for a higher-priority `AGENTS.override.md`)
+
 ## Skills
 
 Skills are grouped in bucket folders, following [mattpocock/skills](https://github.com/mattpocock/skills). `skills/personal/` is gitignored for skills that stay on my machines.

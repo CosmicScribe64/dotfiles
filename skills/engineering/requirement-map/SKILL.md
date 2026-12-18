@@ -10,13 +10,13 @@ Account for every added and removed line in a diff by assigning it to one requir
 ## Steps
 
 1. **Scope the diff and record the requirements.** Resolve `<base>` and `<head>` (for a stacked PR, `<base>` is the parent branch in the stack; `check_map.py` diffs `<base>...<head>`). Gather the requirements from the ticket, workstream page, spec, plan and review history.
-   - When the repo has a `wiki/` directory, open the ticket or workstream page for the change, creating it per the wiki's schema if missing. Ensure its `## Requirements` section has one `### <ID>: <short summary>` heading per requirement, followed by one or two sentences stating what it requires and its source.
+   - Match the repository owner and name in `~/wiki/index.md` across all worktrees. For a registered project, open its ticket or workstream page, creating it per `~/wiki/SCHEMA.md` if missing. Set `page` to the absolute path, e.g. `page="$HOME/wiki/tickets/project-effort/01-example.md"`. Ensure its `## Requirements` section has one `### <ID>: <short summary>` heading per requirement, followed by one or two sentences stating what it requires and its source.
    - Reuse requirements already recorded on the page. Keep their IDs, headings and wording, and add only the missing ones. When the page records requirements in another form (bullets, acceptance criteria), add a heading for each under `## Requirements` and leave the original text in place.
    - Give review-driven or downstream-integration additions their own requirement headings (for example `### PANEL: Downstream debug-panel fields` or `### REC: Recording and pull lists`) so they stay distinct from core requirements and from `NONE`.
    - Reserve `NONE` for changes that trace to no requirement at all, such as unrelated fixes, stray formatting or unrequested refactors.
-   - Keep `wiki/` links in local outputs only (chat, `scratch/`, `wiki/`). Never put `wiki/` paths in tracked files, commit messages or PR descriptions.
+   - Keep private links in local outputs only. Never put vault paths in tracked files, commit messages or PR descriptions.
 
-   Done when every requirement from the ticket, spec and review history has a `### <ID>: <short summary>` heading under `## Requirements` on the wiki page (when the repo has `wiki/`).
+   Done when each requirement has a heading on the registered project's page, or a recorded source for an unregistered project.
 
 2. **Initialize the hunk map and classify every change.** Seed `scratch/<slug>-requirement-map.csv` (or `/tmp/requirement-map.csv`) from `git diff`:
 
@@ -42,11 +42,11 @@ Account for every added and removed line in a diff by assigning it to one requir
 
    It copies every row whose `(file, hunk)` still matches, including all split rows of a shared hunk, and marks a hunk `TODO` when it is new or its counts changed. Do not carry rows with a hand-written script; keeping one row per key drops the other splits of a shared hunk, and the totals still reconcile, so the check does not catch it.
 
-3. **Verify reconciliation and wiki links.** Run (omit `--wiki-page` when the repo has no `wiki/`, or pass `--no-wiki` to skip wiki checks):
+3. **Verify reconciliation and wiki links.** Always pass the absolute page path for registered projects. For an unregistered project, replace `--wiki-page "$page"` with `--no-wiki` in both commands:
 
    ```bash
    python3 <this skill's folder>/scripts/check_map.py scratch/<slug>-requirement-map.csv <base> <head> \
-     --repo <checkout> --wiki-page wiki/<page>.md
+     --repo <checkout> --wiki-page "$page"
    ```
 
    Fix any file or hunk count mismatch and add any missing `### <ID>: <short summary>` heading under `## Requirements` on the wiki page. When recording the summary table on the wiki ticket page itself, re-run with `--link-style wiki` so requirement links use same-page `#<anchor>` targets instead of `wiki/<page>.md#L<line>`.
@@ -64,7 +64,7 @@ Account for every added and removed line in a diff by assigning it to one requir
 
      ```bash
      python3 <this skill's folder>/scripts/check_map.py scratch/<slug>-requirement-map.csv <base> <head> \
-       --repo <checkout> --wiki-page wiki/<page>.md --link-style pr --names scratch/<slug>-requirement-names.csv
+       --repo <checkout> --wiki-page "$page" --link-style pr --names scratch/<slug>-requirement-names.csv
      ```
 
      It prints one sentence naming the head commit, then the table with only names and counts. Without `--names` it falls back to the wiki heading titles.

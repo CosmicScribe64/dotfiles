@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Install everything globally (for all projects), never into the current project.
 
+When setting up personal wiki integration, follow the checkout's `README.md` section "Personal wiki" for the running client. Merge the template into user instructions without replacing unrelated rules. Install only the pointer, never vault contents.
+
 1. Pick one user-level skills directory for the running agent, such as `~/.copilot/skills/`, `~/.claude/skills/`, or `~/.agents/skills/`, or the one the user names. Some agents scan several of these, so a skill in two of them shows up twice. Ask if you can't tell.
 2. Install the external skill sets with their own instructions for this agent, choosing the global option (for `npx skills`, that's `-g`):
    - mattpocock/skills: step 1 under "Installation" in `https://github.com/mattpocock/skills/blob/main/README.md`. Skip its step 2: `setup-matt-pocock-skills` configures one repo, so the user runs it per project.

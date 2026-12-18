@@ -9,6 +9,8 @@ Recreates Devin's DeepWiki inside an LLM wiki (the `llm-wiki` skill): a tree of 
 
 ## Layout
 
+`<wiki>` is the private `~/wiki` vault. Resolve `<repo-name>` from its project index, not the current worktree name. Set `repo` relative to the real manifest directory, pointing to the project's stable checkout. After a move, run `check` and `stale` against that checkout; moving files alone is not a reason to stamp pages.
+
 The repo is a raw source: read it, never edit it. Each repo gets one folder in the wiki:
 
 ```
